@@ -3,5 +3,18 @@
     "frontend-design@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
     "playwright@claude-plugins-official": true
+  },
+  "hooks": {
+    // This hook runs when the agent is stopped. It executes a shell command to run codex, which will review all changes since the last commit and write feedback to planning/REVIEW.md.
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "codex exec \"Please review all changes since the last commit and write feedback to planning/REVIEW.md\""
+          }
+        ]
+      }
+    ]
   }
 }
